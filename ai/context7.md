@@ -21,6 +21,7 @@ Server: `user-context7`. Tools: `resolve-library-id`, then `query-docs`.
 - reviewing this repository's own code
 - general programming concepts unrelated to a specific library
 - project rules — see [commits.md](commits.md)
+- Netlify on this repo — [netlify.md](netlify.md). The site is already linked; that file has the production branch and the update command.
 
 ## Steps
 
