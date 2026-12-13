@@ -1,13 +1,10 @@
-﻿import React from 'react';
-import {
-  Description as DescriptionIcon,
-  YouTube as YouTubeIcon,
-  Reddit as RedditIcon,
-  MenuBook as MenuBookIcon,
-} from '@material-ui/icons';
 import styled from 'styled-components';
-import PropTypes from 'prop-types';
-import { Chip } from '@material-ui/core';
+import Chip from '@mui/material/Chip';
+import DescriptionIcon from '@mui/icons-material/Description';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import RedditIcon from '@mui/icons-material/Reddit';
+import YouTubeIcon from '@mui/icons-material/YouTube';
+import type { LaunchLinks } from '../../api/launches';
 
 const LinksSection = styled.div`
   display: flex;
@@ -19,7 +16,13 @@ const LinksSection = styled.div`
     margin: 5px 12px;
   }
 `;
-const MissionLinks = ({ links }) => (
+
+const chipSx = {
+  color: 'white',
+  borderColor: 'rgba(255, 255, 255, 0.7)',
+};
+
+const MissionLinks = ({ links }: { links: LaunchLinks }) => (
   <LinksSection>
     {links.article_link && (
       <Chip
@@ -29,6 +32,8 @@ const MissionLinks = ({ links }) => (
         label="Article"
         variant="outlined"
         target="_blank"
+        rel="noreferrer"
+        sx={chipSx}
       />
     )}
     {links.video_link && (
@@ -37,8 +42,10 @@ const MissionLinks = ({ links }) => (
         component="a"
         href={links.video_link}
         target="_blank"
+        rel="noreferrer"
         label="Video"
         variant="outlined"
+        sx={chipSx}
       />
     )}
     {links.reddit_campaign && (
@@ -47,8 +54,10 @@ const MissionLinks = ({ links }) => (
         component="a"
         href={links.reddit_campaign}
         target="_blank"
+        rel="noreferrer"
         label="Reddit"
         variant="outlined"
+        sx={chipSx}
       />
     )}
     {links.wikipedia && (
@@ -57,19 +66,13 @@ const MissionLinks = ({ links }) => (
         component="a"
         href={links.wikipedia}
         target="_blank"
+        rel="noreferrer"
         label="Wikipedia"
         variant="outlined"
+        sx={chipSx}
       />
     )}
   </LinksSection>
 );
-
-MissionLinks.defaultProps = {
-  links: {},
-};
-
-MissionLinks.propTypes = {
-  links: PropTypes.objectOf(PropTypes.any),
-};
 
 export default MissionLinks;
