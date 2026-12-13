@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Commits
 
-There is no Taskfile. The local gate is `npm test`, `npm run lint`, and `npm run build`.
+There is no Taskfile. The local gate is `npm test`, `npm run lint`, and `npm run build`. Pull requests run the same three commands in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
 
 ## Format
 

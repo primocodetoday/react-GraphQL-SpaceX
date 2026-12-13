@@ -9,7 +9,7 @@ SpaceX launch browser. React 19, TypeScript, Vite, MUI, React Router. Launch dat
 - No `any`. Type-only imports use `import type`. TypeScript stays on 6.x until `typescript-eslint` accepts 7 (`package.json`).
 - Do not `git commit` or `git push` unless the user asks. Propose the message and wait. See [ai/commits.md](ai/commits.md).
 - Never commit or push on `develop` or `main`. Feature branch, pull requests target `develop`.
-- Before a commit that includes code or config: `npm test`, `npm run lint`, and `npm run build`.
+- Before a commit that includes code or config: `npm test`, `npm run lint`, and `npm run build`. Pull requests run those in `.github/workflows/ci.yml`.
 - Library, framework, or API usage: Context7 before writing code. See [ai/context7.md](ai/context7.md).
 - GitHub is the `gh` CLI, not GitHub MCP.
 - Import MUI components from `@mui/material/<Name>` and icons from `@mui/icons-material/<Name>`. Do not import the package barrel.
