@@ -33,9 +33,9 @@ feat(ui): show the launch patch when flickr is empty
 
 ## Branch policy
 
-Never land work directly on `develop` or `main`. All changes reach `develop` only through a merged PR.
+The default branch is `develop`. Never land work directly on it. All changes reach `develop` only through a merged PR.
 
-Before every commit or push, run `git branch --show-current`. If the result is `develop`, `main`, or `master`, stop and create a feature branch first.
+Before every commit or push, run `git branch --show-current`. If the result is `develop` or `master`, stop and create a feature branch first. `master` is a leftover branch, not the default.
 
 ```bash
 git fetch origin develop
