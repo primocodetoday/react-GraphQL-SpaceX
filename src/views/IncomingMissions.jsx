@@ -1,16 +1,10 @@
 ﻿import React from 'react';
-import { useQuery } from '@apollo/client';
 import { Grid } from '@material-ui/core';
-import { GET_INCOMING_MISSIONS } from '../graphql/get-incoming-missions';
+import { useUpcomingLaunches } from '../api/launches';
 import MissionCard from '../components/molecules/MissionCard';
 
 const IncomingMissions = () => {
-  const { data: { launchesUpcoming = [] } = {} } = useQuery(
-    GET_INCOMING_MISSIONS,
-    {
-      variables: { limit: 12 },
-    },
-  );
+  const launchesUpcoming = useUpcomingLaunches();
 
   return (
     <Grid container spacing={4} direction="row" justify="center">

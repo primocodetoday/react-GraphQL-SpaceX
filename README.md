@@ -8,7 +8,7 @@
 
 <h2 align="center">SpaceX launches</h2>
 
-<h3 align="center">GraphQL + Apollo</h3>
+<h3 align="center">Launch Library 2</h3>
 
 <!-- <p align="center">
   <a >
@@ -23,8 +23,8 @@
 
 | Main Tech | React                                 |
 | --------- | ------------------------------------- |
-| Addons    | Apollo, Router, Moment                |
-| API       | https://api.spacex.land/graphql/      |
+| Addons    | Router, Moment                        |
+| API       | https://ll.thespacedevs.com/2.3.0/    |
 | Styles    | Styled Components, Material-UI        |
 | Code      | ES6, Hooks, PropTypes, Linter(airbnb) |
 
