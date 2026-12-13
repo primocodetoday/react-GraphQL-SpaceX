@@ -21,12 +21,13 @@
 
 <br>
 
-| Main Tech | React                                 |
+| Main Tech | React 19, TypeScript                  |
 | --------- | ------------------------------------- |
-| Addons    | Router, Moment                        |
+| Addons    | React Router 8                        |
 | API       | https://ll.thespacedevs.com/2.3.0/    |
-| Styles    | Styled Components, Material-UI        |
-| Code      | ES6, Hooks, PropTypes, Linter(airbnb) |
+| Styles    | Styled Components, MUI                |
+| Code      | TypeScript, Hooks                     |
+| Node      | 26.15.0 (see `.nvmrc`)                |
 
 <!-- ## Screenshots 📺
 
@@ -48,10 +49,12 @@
 
 ### Scripts
 
-| Command         | Description            |
-| --------------- | ---------------------- |
-| `npm run start` | Open local server      |
-| `npm run build` | Create optimized build |
+| Command         | Description                         |
+| --------------- | ----------------------------------- |
+| `npm start`     | Dev server                          |
+| `npm test`      | Vitest                              |
+| `npm run lint`  | ESLint                              |
+| `npm run build` | Typecheck and production build      |
 
 ### Live 📍
 
