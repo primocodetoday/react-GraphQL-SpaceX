@@ -2,9 +2,8 @@
 import styled from 'styled-components';
 import moment from 'moment';
 import { Card, Typography, Grid } from '@material-ui/core';
-import { useQuery } from '@apollo/client';
 import MissionLinks from '../components/molecules/MissionLinks';
-import { GET_MISSION_BYID } from '../graphql/get-mission-byId';
+import { useLaunch } from '../api/launches';
 import spaceX from '../assets/spacex_wall.webp';
 
 const StyledWrapper = styled(Card)`
@@ -60,10 +59,7 @@ const InfoSection = styled.section`
 
 const MissionTemplate = (ownProps) => {
   const { id } = ownProps.match.params;
-
-  const { data: { launch = {} } = {} } = useQuery(GET_MISSION_BYID, {
-    variables: { id },
-  });
+  const launch = useLaunch(id);
 
   const {
     mission_name: missionName,

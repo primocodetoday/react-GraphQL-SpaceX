@@ -1,13 +1,10 @@
 ﻿import React from 'react';
-import { useQuery } from '@apollo/client';
 import { Grid } from '@material-ui/core';
-import { GET_PAST_MISSIONS } from '../graphql/get-past-missions';
+import { usePastLaunches } from '../api/launches';
 import MissionCard from '../components/molecules/MissionCard';
 
 const PastMissions = () => {
-  const { data: { launchesPast = [] } = {} } = useQuery(GET_PAST_MISSIONS, {
-    variables: { limit: 12 },
-  });
+  const launchesPast = usePastLaunches();
 
   return (
     <Grid
