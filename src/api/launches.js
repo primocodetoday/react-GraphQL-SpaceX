@@ -65,31 +65,36 @@ function mapOne(json) {
 }
 
 function useJson(url, map) {
-  const [data, setData] = useState(() =>
-    url && cache.has(url) ? cache.get(url) : null,
-  );
+  const [slot, setSlot] = useState(() => ({
+    url,
+    data: url && cache.has(url) ? cache.get(url) : null,
+  }));
+
+  const data =
+    url && cache.has(url)
+      ? cache.get(url)
+      : slot.url === url
+        ? slot.data
+        : null;
 
   useEffect(() => {
-    if (!url) return undefined;
-    if (cache.has(url)) {
-      setData(cache.get(url));
-      return undefined;
-    }
+    if (!url || cache.has(url)) return undefined;
 
     let live = true;
-    setData(null);
     fetch(url)
       .then((res) => {
         if (!res.ok) throw new Error(String(res.status));
         return res.json();
       })
       .then((json) => {
+        if (!live) return;
         const next = map(json);
         cache.set(url, next);
-        if (live) setData(next);
+        setSlot({ url, data: next });
       })
       .catch(() => {
-        if (live) setData(map(null));
+        if (!live) return;
+        setSlot({ url, data: map(null) });
       });
 
     return () => {

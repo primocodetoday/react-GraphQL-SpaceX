@@ -1,7 +1,7 @@
-﻿import React from 'react';
-import styled from 'styled-components';
+﻿import styled from 'styled-components';
 import moment from 'moment';
-import { Card, Typography, Grid } from '@material-ui/core';
+import { useParams } from 'react-router-dom';
+import { Card, Typography, Grid } from '@mui/material';
 import MissionLinks from '../components/molecules/MissionLinks';
 import { useLaunch } from '../api/launches';
 import spaceX from '../assets/spacex_wall.webp';
@@ -57,8 +57,8 @@ const InfoSection = styled.section`
   }
 `;
 
-const MissionTemplate = (ownProps) => {
-  const { id } = ownProps.match.params;
+const MissionTemplate = () => {
+  const { id } = useParams();
   const launch = useLaunch(id);
 
   const {
@@ -68,6 +68,8 @@ const MissionTemplate = (ownProps) => {
     details,
     launch_date_utc: launchDateUtc,
   } = launch;
+
+  if (!launch.id) return null;
 
   return (
     <StyledWrapper>
@@ -81,13 +83,13 @@ const MissionTemplate = (ownProps) => {
           )}
         </BadgeSection>
         <InfoSection>
-          <Typography variant="h4" component="h4" paragraph>
+          <Typography variant="h4" component="h4" sx={{ mb: 2 }}>
             Mission: {missionName}
           </Typography>
           <Typography variant="subtitle1" gutterBottom component="p">
             Rocket: <strong>{rocket && rocket.rocket_name}</strong>
           </Typography>
-          <Typography gutterBottom component="p" paragraph>
+          <Typography gutterBottom component="p" sx={{ mb: 2 }}>
             Launch:
             <strong>{` ${moment
               .utc(launchDateUtc)
@@ -97,17 +99,17 @@ const MissionTemplate = (ownProps) => {
             align="justify"
             gutterBottom
             component="article"
-            paragraph
+            sx={{ mb: 2 }}
           >
             Info: {details || `SpaceX has not yet completed this information`}
           </Typography>
           {links && <MissionLinks links={links} />}
         </InfoSection>
       </TopSection>
-      <BottomSection container justify="center" spacing={3}>
+      <BottomSection container spacing={3} sx={{ justifyContent: 'center' }}>
         {links &&
           links.flickr_images.map((image) => (
-            <Grid item md={6} xs={12} key={image}>
+            <Grid size={{ xs: 12, md: 6 }} key={image}>
               <img src={image} alt="launch" />
             </Grid>
           ))}

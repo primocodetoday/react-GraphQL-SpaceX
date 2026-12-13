@@ -1,8 +1,7 @@
-﻿import React, { useState } from 'react';
-import styled from 'styled-components';
+﻿import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import moment from 'moment';
-import { Redirect } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Card,
   Grid,
@@ -12,7 +11,7 @@ import {
   CardMedia,
   Button,
   Typography,
-} from '@material-ui/core';
+} from '@mui/material';
 import spaceX from '../../assets/spacex_wall.webp';
 
 const StyledCardMedia = styled(CardMedia)`
@@ -32,18 +31,12 @@ const MissionCard = ({ launch }) => {
     launch_date_utc: launchDateUtc,
   } = launch;
 
-  const [isRedirect, setRedirect] = useState({ redirect: false });
+  const navigate = useNavigate();
 
-  const handleClick = () => setRedirect({ redirect: true });
-
-  // przekierowanie na stronę przedmiotu
-  if (isRedirect.redirect) {
-    return <Redirect push to={`/mission/${id}`} />;
-  }
   return (
-    <Grid item xs={12} sm={6} md={4}>
+    <Grid size={{ xs: 12, sm: 6, md: 4 }}>
       <Card>
-        <CardActionArea onClick={handleClick}>
+        <CardActionArea onClick={() => navigate(`/mission/${id}`)}>
           <StyledCardMedia
             image={links.flickr_images[0] || spaceX}
             title={missionName}

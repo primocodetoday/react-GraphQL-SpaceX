@@ -1,13 +1,12 @@
-﻿import React from 'react';
-import {
+﻿import {
   Description as DescriptionIcon,
   YouTube as YouTubeIcon,
   Reddit as RedditIcon,
   MenuBook as MenuBookIcon,
-} from '@material-ui/icons';
+} from '@mui/icons-material';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { Chip } from '@material-ui/core';
+import { Chip } from '@mui/material';
 
 const LinksSection = styled.div`
   display: flex;
@@ -19,7 +18,7 @@ const LinksSection = styled.div`
     margin: 5px 12px;
   }
 `;
-const MissionLinks = ({ links }) => (
+const MissionLinks = ({ links = {} }) => (
   <LinksSection>
     {links.article_link && (
       <Chip
@@ -63,10 +62,6 @@ const MissionLinks = ({ links }) => (
     )}
   </LinksSection>
 );
-
-MissionLinks.defaultProps = {
-  links: {},
-};
 
 MissionLinks.propTypes = {
   links: PropTypes.objectOf(PropTypes.any),

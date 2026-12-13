@@ -1,7 +1,6 @@
-﻿import React from 'react';
-import styled from 'styled-components';
+﻿import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { Container } from '@material-ui/core';
+import { Container } from '@mui/material';
 import Header from '../components/molecules/Header';
 
 const StyledWrapper = styled(Container)`

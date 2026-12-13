@@ -1,5 +1,4 @@
-﻿import React from 'react';
-import { Grid } from '@material-ui/core';
+﻿import { Grid } from '@mui/material';
 import { usePastLaunches } from '../api/launches';
 import MissionCard from '../components/molecules/MissionCard';
 
@@ -11,8 +10,7 @@ const PastMissions = () => {
       container
       spacing={4}
       direction="row"
-      justify="center"
-      alignItems="stretch"
+      sx={{ justifyContent: 'center', alignItems: 'stretch' }}
     >
       {launchesPast &&
         launchesPast.map((launch) => (

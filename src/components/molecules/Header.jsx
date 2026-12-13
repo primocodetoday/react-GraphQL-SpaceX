@@ -1,7 +1,6 @@
-﻿import React from 'react';
-import { NavLink } from 'react-router-dom';
+﻿import { NavLink } from 'react-router-dom';
 import styled from 'styled-components';
-import { Button } from '@material-ui/core';
+import { Button } from '@mui/material';
 import Logo from '../atoms/Logo';
 
 // material need this
